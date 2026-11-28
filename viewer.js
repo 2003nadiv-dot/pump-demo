@@ -1027,14 +1027,17 @@ function start(cfg) {
       ssao.normalRenderTarget.depthTexture.type = THREE.UnsignedIntType;   // 24-bit depth: no banding on big scenes
       ssao.kernelRadius = R * 0.07;
       var span = camera.far - camera.near; ssao.minDistance = R * 0.003 / span; ssao.maxDistance = R * 0.22 / span;
-      var bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.5, 0.82);
+      var bloom = new THREE.UnrealBloomPass(new THREE.Vector2(Math.ceil(W / 2), Math.ceil(H / 2)), 0.9, 0.5, 0.0);
+      try { bloom.compositeMaterial.uniforms.bloomFactors.value = [1.0, 0.85, 0.5, 0.0, 0.0]; } catch (e) {}   // tight glow; the widest blur levels make a blocky haze
+      // selective glow: only glowing materials are drawn into this target (everything else black), then blurred
+      var glowRT = new THREE.WebGLRenderTarget(Math.ceil(W / 2), Math.ceil(H / 2), { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
       var comp = new THREE.ShaderMaterial({
-        uniforms: { tColor: { value: rt.texture }, tAO: { value: ssao.blurRenderTarget.texture }, tDepth: { value: ssao.normalRenderTarget.depthTexture },
+        uniforms: { tColor: { value: rt.texture }, tBloom: { value: bloom.renderTargetsHorizontal[0].texture }, bloomAmt: { value: 0 }, tAO: { value: ssao.blurRenderTarget.texture }, tDepth: { value: ssao.normalRenderTarget.depthTexture },
           aoAmt: { value: 0 }, dof: { value: 0 }, focus: { value: 1 }, keep: { value: 0 }, near: { value: camera.near }, far: { value: camera.far }, px: { value: new THREE.Vector2(1 / W, 1 / H) } },
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
         fragmentShader: [
           '#include <packing>',
-          'uniform sampler2D tColor, tAO, tDepth; uniform float aoAmt, dof, focus, keep, near, far; uniform vec2 px; varying vec2 vUv;',
+          'uniform sampler2D tColor, tAO, tDepth, tBloom; uniform float bloomAmt, aoAmt, dof, focus, keep, near, far; uniform vec2 px; varying vec2 vUv;',
           'vec3 col(vec2 uv){ return texture2D(tColor, uv).rgb * mix(1.0, texture2D(tAO, uv).r, aoAmt); }',
           'float dist(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }',
           'float blurAt(vec2 uv){ return clamp(max(abs(dist(uv) - focus) - keep, 0.0) / focus * 2.5, 0.0, 1.0) * dof * 8.0; }',
@@ -1047,13 +1050,14 @@ function start(cfg) {
           '        vec2 uv = vUv + vec2(cos(a), sin(a)) * r * px; float w = step(coc - 2.0, blurAt(uv)) + 0.05; acc += col(uv) * w; n += w; }',
           '      c = acc / n; }',
           '  }',
+          '  c += max(texture2D(tBloom, vUv).rgb - 0.012, 0.0) * bloomAmt;',   // drop the faint 8-bit tail (shows as blocky haze on dark backgrounds)
           '  gl_FragColor = linearToOutputTexel(vec4(c, 1.0));',
           '}'].join('\n'),
         depthTest: false, depthWrite: false, toneMapped: false
       });
       var qScene = new THREE.Scene(), qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), comp);
       q.frustumCulled = false; qScene.add(q);
-      post = { rt: rt, ssao: ssao, bloom: bloom, comp: comp, qScene: qScene, qCam: qCam, W: W, H: H, slow: 0, n: 0, t0: performance.now() };
+      post = { rt: rt, glowRT: glowRT, black: new THREE.MeshBasicMaterial({ color: 0x000000 }), ssao: ssao, bloom: bloom, comp: comp, qScene: qScene, qCam: qCam, W: W, H: H, slow: 0, n: 0, t0: performance.now() };
       checkGlow();
     }
     function postResize() {
@@ -1061,7 +1065,7 @@ function start(cfg) {
       var sz = renderer.getDrawingBufferSize(new THREE.Vector2());
       if (sz.x === post.W && sz.y === post.H) return;
       post.W = sz.x; post.H = sz.y; post.rt.setSize(sz.x, sz.y); post.ssao.setSize(Math.ceil(sz.x / 2), Math.ceil(sz.y / 2));
-      post.bloom.setSize(sz.x, sz.y); post.comp.uniforms.px.value.set(1 / sz.x, 1 / sz.y);
+      post.bloom.setSize(Math.ceil(sz.x / 2), Math.ceil(sz.y / 2)); post.glowRT.setSize(Math.ceil(sz.x / 2), Math.ceil(sz.y / 2)); post.comp.uniforms.px.value.set(1 / sz.x, 1 / sz.y);
     }
     function draw(o) {
       o = o || {};
@@ -1082,9 +1086,24 @@ function start(cfg) {
           post.ssao.renderPass(renderer, post.ssao.ssaoMaterial, post.ssao.ssaoRenderTarget);
           post.ssao.renderPass(renderer, post.ssao.blurMaterial, post.ssao.blurRenderTarget);
         }
-        if (bloomOn) { post.bloom.strength = 0.9 * (cfg.bloom || 1); post.bloom.render(renderer, null, post.rt, 0, false); }
+        if (bloomOn) {
+          // draw only the glowing materials (others in black so they still hide what's behind them), blur that, add it on top
+          var swapped = [], hid = [];
+          scene.traverse(function (o) {
+            if (o === sky || o === floor || o === contact) { if (o.visible) { o.visible = false; hid.push(o); } return; }
+            if (!o.isMesh || o.isInstancedMesh) return;
+            var glows = asArr(o.material).some(function (m) { return m.emissive && m.userData && m.userData.baseEI !== undefined && m.userData.baseEI * Math.max(m.emissive.r, m.emissive.g, m.emissive.b) > 0.25 && m.userData.baseEmissive === m.emissive.getHex(); });
+            if (!glows) { swapped.push([o, o.material]); o.material = post.black; }
+          });
+          var bg = scene.background; scene.background = null;
+          var cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+          renderer.setRenderTarget(post.glowRT); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera); renderer.setClearColor(cc, ca);
+          scene.background = bg;
+          swapped.forEach(function (x) { x[0].material = x[1]; }); hid.forEach(function (o) { o.visible = true; });
+          post.bloom.render(renderer, null, post.glowRT, 0, false);
+        }
         var cu = post.comp.uniforms;
-        cu.aoAmt.value = aoOn ? 0.75 * (cfg.ao || 1) : 0; cu.dof.value = dof; cu.near.value = camera.near; cu.far.value = camera.far;
+        cu.aoAmt.value = aoOn ? 0.75 * (cfg.ao || 1) : 0; cu.bloomAmt.value = bloomOn ? 1.1 * (cfg.bloom || 1) : 0; cu.dof.value = dof; cu.near.value = camera.near; cu.far.value = camera.far;
         var fp = selected ? selected.node.getWorldPosition(new THREE.Vector3()) : null;
         cu.focus.value = fp ? camera.position.distanceTo(fp) : cam.r; cu.keep.value = R * 0.55;
         renderer.setRenderTarget(null); renderer.render(post.qScene, post.qCam);
