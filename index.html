@@ -109,6 +109,18 @@
     .dock .btn{padding:7px 10px}
     input[type=range]{min-width:90px}
   }
+  /* small phones: title on its own line, buttons in one scrollable row underneath (AR first) */
+  @media (max-width:600px){
+    .top{flex-direction:column;align-items:stretch;gap:8px;padding:10px 10px}
+    h1{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    h1 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tb{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;gap:6px}
+    .tb::-webkit-scrollbar{display:none}
+    .tb .btn{flex:none;padding:6px 10px;font-size:12px}
+    #bAR{order:-1}
+    #parts,#info{top:96px;max-height:calc(100% - var(--dockH) - 128px)}
+    #bom{top:96px}
+  }
 </style>
 </head>
 <body data-config="product.json">
