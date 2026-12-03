@@ -1,1078 +1,1084 @@
 {
-  "title": "BRAXEN CP-80 Centrifugal Pump",
-  "subtitle": "Interactive exploded view · concept product",
-  "package": "pro",
-  "model": "models/cp80.glb",
-  "units": "m",
-  "accent": "#f2b705",
-  "scene": "showroom",
-  "autoSpin": false,
-  "explodeScale": 0.85,
-  "camera": {
-    "theta": 0.75,
-    "phi": 1.05
+ "title": "BRAXEN CP-80 Centrifugal Pump",
+ "subtitle": "Interactive exploded view · concept product",
+ "package": "pro",
+ "model": "models/cp80.glb",
+ "units": "m",
+ "accent": "#f2b705",
+ "scene": "showroom",
+ "autoSpin": false,
+ "explodeScale": 0.85,
+ "camera": {
+  "theta": 0.75,
+  "phi": 1.05
+ },
+ "parts": [
+  {
+   "node": "Coupling_Guard",
+   "name": "Coupling guard",
+   "category": "Safety",
+   "explode": [
+    0,
+    0.14,
+    0.4
+   ],
+   "description": "Bolted steel guard over the spinning coupling. Required by machinery safety rules; it comes off first for service.",
+   "partNo": "CP80-910",
+   "shell": true
   },
-  "parts": [
-    {
-      "node": "Coupling_Guard",
-      "name": "Coupling guard",
-      "category": "Safety",
-      "explode": [
-        0,
-        0.14,
-        0.4
-      ],
-      "description": "Bolted steel guard over the spinning coupling. Required by machinery safety rules; it comes off first for service.",
-      "partNo": "CP80-910",
-      "shell": true
-    },
-    {
-      "node": "Volute_Casing",
-      "name": "Volute casing",
-      "category": "Wet end",
-      "explode": [
-        0.5,
-        0,
-        0
-      ],
-      "description": "Cast-iron spiral casing. It catches the water thrown off the impeller and turns its speed into pressure. Suction in the front, discharge on top.",
-      "shell": true,
-      "partNo": "CP80-100"
-    },
-    {
-      "node": "Casing_Gasket",
-      "name": "Casing gasket",
-      "category": "Wet end",
-      "explode": [
-        0.36,
-        0.05,
-        0
-      ],
-      "description": "Fibre gasket that seals the casing to the back plate. Replace it every time the casing is opened.",
-      "partNo": "CP80-400"
-    },
-    {
-      "node": "Wear_Ring",
-      "name": "Wear ring",
-      "category": "Wet end",
-      "explode": [
-        0.36,
-        0.22,
-        0
-      ],
-      "description": "Bronze ring in the casing eye. It keeps a tight gap at the impeller and is cheap to swap when it wears, instead of replacing the casing.",
-      "partNo": "CP80-502"
-    },
-    {
-      "node": "Impeller",
-      "name": "Impeller",
-      "category": "Wet end",
-      "explode": [
-        0.26,
-        0,
-        0
-      ],
-      "description": "Closed bronze impeller with 6 backward-curved vanes. Spinning at 2,900 rpm, it flings water outward into the volute.",
-      "partNo": "CP80-230"
-    },
-    {
-      "node": "Mechanical_Seal",
-      "name": "Mechanical seal",
-      "category": "Wet end",
-      "explode": [
-        0.17,
-        0.17,
-        0
-      ],
-      "description": "Carbon face running on a ceramic seat, pressed together by a spring. Stops water leaking out along the shaft.",
-      "partNo": "CP80-433"
-    },
-    {
-      "node": "Seal_Cover",
-      "name": "Back plate / seal cover",
-      "category": "Wet end",
-      "explode": [
-        0.1,
-        0,
-        0
-      ],
-      "description": "Closes the back of the casing and holds the mechanical seal. Back-pull-out design: the whole rotating unit comes out without touching the pipes.",
-      "partNo": "CP80-161",
-      "shell": true
-    },
-    {
-      "node": "Shaft",
-      "name": "Pump shaft",
-      "category": "Power end",
-      "explode": [
-        0,
-        0.27,
-        0
-      ],
-      "description": "Stepped stainless shaft with keyways for the impeller and coupling.",
-      "partNo": "CP80-210"
-    },
-    {
-      "node": "Bearings",
-      "name": "Ball bearings",
-      "category": "Power end",
-      "explode": [
-        0,
-        0.4,
-        0
-      ],
-      "description": "Two deep-groove ball bearings carry the shaft. They run in an oil bath inside the frame.",
-      "partNo": "CP80-321",
-      "qty": 2
-    },
-    {
-      "node": "Bearing_Frame",
-      "name": "Bearing frame",
-      "category": "Power end",
-      "explode": [
-        0,
-        0,
-        0
-      ],
-      "description": "Oil-filled housing with cooling fins and a sight glass to check the oil level.",
-      "partNo": "CP80-330",
-      "shell": true
-    },
-    {
-      "node": "Nameplate",
-      "name": "Nameplate",
-      "category": "Power end",
-      "explode": [
-        0,
-        0,
-        0.12
-      ],
-      "description": "Rated flow, head, speed, power and serial number.",
-      "partNo": "CP80-970"
-    },
-    {
-      "node": "Coupling",
-      "name": "Jaw coupling",
-      "category": "Drive",
-      "explode": [
-        -0.16,
-        0.2,
-        0
-      ],
-      "description": "Two steel hubs and an orange elastomer spider. It transmits the motor torque and absorbs small misalignment.",
-      "partNo": "CP80-840"
-    },
-    {
-      "node": "Motor",
-      "name": "Electric motor",
-      "category": "Drive",
-      "explode": [
-        -0.34,
-        0,
-        0
-      ],
-      "description": "11 kW, 2-pole, totally enclosed fan-cooled (TEFC) motor housing with cooling fins and terminal box.",
-      "partNo": "CP80-800",
-      "shell": true
-    },
-    {
-      "node": "Motor_Core",
-      "name": "Stator & rotor",
-      "category": "Drive",
-      "explode": [
-        -0.34,
-        0.46,
-        0
-      ],
-      "partNo": "CP80-803",
-      "description": "Copper-wound stator and the rotor on its shaft: the part of the motor that actually makes the turning force."
-    },
-    {
-      "node": "Motor_Fan",
-      "name": "Cooling fan",
-      "category": "Drive",
-      "explode": [
-        -0.55,
-        0,
-        0
-      ],
-      "description": "Fan on the back of the motor shaft blows air along the cooling fins.",
-      "partNo": "CP80-806"
-    },
-    {
-      "node": "Fan_Cowl",
-      "name": "Fan cowl",
-      "category": "Drive",
-      "explode": [
-        -0.72,
-        0,
-        0
-      ],
-      "description": "Guard that directs the cooling air and keeps fingers out of the fan.",
-      "partNo": "CP80-807",
-      "shell": true
-    },
-    {
-      "node": "Baseplate",
-      "name": "Baseplate",
-      "category": "Base",
-      "explode": [
-        0,
-        0,
-        0
-      ],
-      "description": "Welded steel channel frame. Pump and motor are aligned on machined pads and bolted down.",
-      "partNo": "CP80-890"
-    }
-  ],
-  "spin": [
-    {
-      "node": "Impeller",
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "speed": 0.6
-    },
-    {
-      "node": "Shaft",
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "speed": 0.6
-    },
-    {
-      "node": "Coupling",
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "speed": 0.6
-    },
-    {
-      "node": "Motor_Fan",
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "speed": 0.6
-    }
-  ],
-  "paint": [
-    {
-      "label": "Pump",
-      "materials": [
-        "CasingPaint"
-      ]
-    },
-    {
-      "label": "Motor",
-      "materials": [
-        "MotorPaint"
-      ]
-    },
-    {
-      "label": "Guard",
-      "materials": [
-        "GuardYellow"
-      ]
-    }
-  ],
-  "editions": [
-    {
-      "label": "Stainless 316",
-      "materials": {
-        "CasingPaint": {
-          "color": "#c9cdd1",
-          "roughness": 0.3,
-          "metalness": 1
-        },
-        "Impeller": {
-          "color": "#d2d5d8",
-          "roughness": 0.25,
-          "metalness": 1
-        },
-        "MotorPaint": {
-          "color": "#e9ebed",
-          "roughness": 0.4,
-          "metalness": 0.3
-        }
-      }
-    }
-  ],
-  "baseEditionName": "Industrial Blue",
-  "guide": [
-    {
-      "title": "Meet the CP-80",
-      "text": "An end-suction centrifugal pump: motor on the left, pump on the right, all on one baseplate. Press Next to strip it down the way a service technician would.",
-      "parts": [],
-      "view": "iso"
-    },
-    {
-      "title": "1. Remove the coupling guard",
-      "text": "Lock out the motor, then unbolt the guard. Never run the pump without it.",
-      "parts": [
-        "Coupling_Guard"
-      ],
-      "focus": "Coupling_Guard",
-      "view": "iso"
-    },
-    {
-      "title": "2. Open the casing",
-      "text": "Back-pull-out design: the casing stays on the pipes in real life. Here it slides off to show the inside.",
-      "parts": [
-        "Volute_Casing",
-        "Casing_Gasket"
-      ],
-      "focus": "Volute_Casing",
-      "view": "iso"
-    },
-    {
-      "title": "3. Impeller and wear ring",
-      "text": "The impeller spins the water outward. The wear ring is the cheap part you replace when output drops.",
-      "parts": [
-        "Impeller",
-        "Wear_Ring"
-      ],
-      "focus": "Impeller",
-      "view": "iso"
-    },
-    {
-      "title": "4. Seal and back plate",
-      "text": "The mechanical seal stops leaks along the shaft. It is the most common spare part on any pump.",
-      "parts": [
-        "Mechanical_Seal",
-        "Seal_Cover"
-      ],
-      "focus": "Mechanical_Seal",
-      "view": "iso"
-    },
-    {
-      "title": "5. Shaft and bearings",
-      "text": "Unplug the coupling and lift out the shaft. Two oil-bathed ball bearings carry the load.",
-      "parts": [
-        "Coupling",
-        "Shaft",
-        "Bearings"
-      ],
-      "focus": "Bearings",
-      "view": "iso"
-    },
-    {
-      "title": "6. Motor",
-      "text": "The 11 kW motor slides back and the stator and rotor lift out; the fan and cowl come off the rear. Every part shows its part number for reordering.",
-      "parts": [
-        "Motor",
-        "Motor_Fan",
-        "Fan_Cowl",
-        "Nameplate",
-        "Motor_Core"
-      ],
-      "focus": "Motor",
-      "view": "iso"
-    }
-  ],
-  "specs": [
-    [
-      "Flow",
-      "80 m³/h"
-    ],
-    [
-      "Head",
-      "32 m"
-    ],
-    [
-      "Speed",
-      "2,900 rpm"
-    ],
-    [
-      "Motor",
-      "11 kW, 400 V, IE3"
-    ],
-    [
-      "Suction / discharge",
-      "DN80 / DN65"
-    ],
-    [
-      "Max temperature",
-      "120 °C"
-    ],
-    [
-      "Weight",
-      "215 kg"
-    ]
-  ],
-  "compare": {
-    "person": true
+  {
+   "node": "Volute_Casing",
+   "name": "Volute casing",
+   "category": "Wet end",
+   "explode": [
+    0.5,
+    0,
+    0
+   ],
+   "description": "Cast-iron spiral casing. It catches the water thrown off the impeller and turns its speed into pressure. Suction in the front, discharge on top.",
+   "shell": true,
+   "partNo": "CP80-100"
   },
-  "sources": [],
-  "note": "Original concept product made for this demo. BRAXEN is not a real brand; specifications are illustrative.",
-  "cutaway": {
-    "axis": "z",
-    "pos": 0.5
+  {
+   "node": "Casing_Gasket",
+   "name": "Casing gasket",
+   "category": "Wet end",
+   "explode": [
+    0.36,
+    0.05,
+    0
+   ],
+   "description": "Fibre gasket that seals the casing to the back plate. Replace it every time the casing is opened.",
+   "partNo": "CP80-400"
   },
-  "flow": {
-    "paths": [
-      [
-        [
-          0.5,
-          0.362,
-          0.0
-        ],
-        [
-          0.42,
-          0.362,
-          0.0
-        ],
-        [
-          0.345,
-          0.3598,
-          0.0
-        ],
-        [
-          0.308,
-          0.3491,
-          -0.0286
-        ],
-        [
-          0.304,
-          0.3658,
-          -0.0414
-        ],
-        [
-          0.304,
-          0.3887,
-          -0.0467
-        ],
-        [
-          0.304,
-          0.4151,
-          -0.0424
-        ],
-        [
-          0.304,
-          0.4414,
-          -0.0274
-        ],
-        [
-          0.305,
-          0.4633,
-          -0.0017
-        ],
-        [
-          0.305,
-          0.4594,
-          0.0377
-        ],
-        [
-          0.305,
-          0.443,
-          0.0745
-        ],
-        [
-          0.305,
-          0.4154,
-          0.1046
-        ],
-        [
-          0.305,
-          0.3792,
-          0.1248
-        ],
-        [
-          0.305,
-          0.338,
-          0.1327
-        ],
-        [
-          0.305,
-          0.2957,
-          0.1271
-        ],
-        [
-          0.305,
-          0.2569,
-          0.1082
-        ],
-        [
-          0.305,
-          0.2255,
-          0.0776
-        ],
-        [
-          0.305,
-          0.2051,
-          0.0381
-        ],
-        [
-          0.305,
-          0.1981,
-          -0.0063
-        ],
-        [
-          0.305,
-          0.2055,
-          -0.0513
-        ],
-        [
-          0.305,
-          0.227,
-          -0.0922
-        ],
-        [
-          0.305,
-          0.2608,
-          -0.1246
-        ],
-        [
-          0.305,
-          0.3035,
-          -0.145
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ],
-      [
-        [
-          0.5,
-          0.3509,
-          0.0191
-        ],
-        [
-          0.42,
-          0.3509,
-          0.0191
-        ],
-        [
-          0.345,
-          0.3499,
-          0.0172
-        ],
-        [
-          0.308,
-          0.3679,
-          -0.0111
-        ],
-        [
-          0.304,
-          0.3883,
-          -0.0063
-        ],
-        [
-          0.304,
-          0.407,
-          0.0081
-        ],
-        [
-          0.304,
-          0.4204,
-          0.0313
-        ],
-        [
-          0.304,
-          0.4254,
-          0.0611
-        ],
-        [
-          0.305,
-          0.4228,
-          0.0983
-        ],
-        [
-          0.305,
-          0.3884,
-          0.1211
-        ],
-        [
-          0.305,
-          0.3479,
-          0.132
-        ],
-        [
-          0.305,
-          0.3055,
-          0.1296
-        ],
-        [
-          0.305,
-          0.2655,
-          0.1138
-        ],
-        [
-          0.305,
-          0.232,
-          0.0857
-        ],
-        [
-          0.305,
-          0.2088,
-          0.048
-        ],
-        [
-          0.305,
-          0.1985,
-          0.0044
-        ],
-        [
-          0.305,
-          0.2025,
-          -0.0409
-        ],
-        [
-          0.305,
-          0.2208,
-          -0.0832
-        ],
-        [
-          0.305,
-          0.2519,
-          -0.118
-        ],
-        [
-          0.305,
-          0.2929,
-          -0.1415
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ],
-      [
-        [
-          0.5,
-          0.3289,
-          0.019
-        ],
-        [
-          0.42,
-          0.3289,
-          0.019
-        ],
-        [
-          0.345,
-          0.33,
-          0.0171
-        ],
-        [
-          0.308,
-          0.3662,
-          0.0145
-        ],
-        [
-          0.304,
-          0.3755,
-          0.0334
-        ],
-        [
-          0.304,
-          0.3762,
-          0.057
-        ],
-        [
-          0.304,
-          0.3667,
-          0.082
-        ],
-        [
-          0.304,
-          0.3469,
-          0.1048
-        ],
-        [
-          0.305,
-          0.3155,
-          0.1314
-        ],
-        [
-          0.305,
-          0.2745,
-          0.1187
-        ],
-        [
-          0.305,
-          0.2391,
-          0.0933
-        ],
-        [
-          0.305,
-          0.2132,
-          0.0576
-        ],
-        [
-          0.305,
-          0.1996,
-          0.015
-        ],
-        [
-          0.305,
-          0.2002,
-          -0.0304
-        ],
-        [
-          0.305,
-          0.2152,
-          -0.0737
-        ],
-        [
-          0.305,
-          0.2435,
-          -0.1107
-        ],
-        [
-          0.305,
-          0.2825,
-          -0.1371
-        ],
-        [
-          0.305,
-          0.3284,
-          -0.1501
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ],
-      [
-        [
-          0.5,
-          0.318,
-          -0.0002
-        ],
-        [
-          0.42,
-          0.318,
-          -0.0002
-        ],
-        [
-          0.345,
-          0.3202,
-          -0.0002
-        ],
-        [
-          0.308,
-          0.3454,
-          0.0295
-        ],
-        [
-          0.304,
-          0.3366,
-          0.0486
-        ],
-        [
-          0.304,
-          0.3188,
-          0.0641
-        ],
-        [
-          0.304,
-          0.2935,
-          0.0726
-        ],
-        [
-          0.304,
-          0.2633,
-          0.0717
-        ],
-        [
-          0.305,
-          0.2182,
-          0.0668
-        ],
-        [
-          0.305,
-          0.2016,
-          0.0254
-        ],
-        [
-          0.305,
-          0.1988,
-          -0.0197
-        ],
-        [
-          0.305,
-          0.2104,
-          -0.064
-        ],
-        [
-          0.305,
-          0.2358,
-          -0.1028
-        ],
-        [
-          0.305,
-          0.2726,
-          -0.132
-        ],
-        [
-          0.305,
-          0.3172,
-          -0.1484
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ],
-      [
-        [
-          0.5,
-          0.3292,
-          -0.0192
-        ],
-        [
-          0.42,
-          0.3292,
-          -0.0192
-        ],
-        [
-          0.345,
-          0.3303,
-          -0.0173
-        ],
-        [
-          0.308,
-          0.3206,
-          0.0229
-        ],
-        [
-          0.304,
-          0.3002,
-          0.0282
-        ],
-        [
-          0.304,
-          0.277,
-          0.0242
-        ],
-        [
-          0.304,
-          0.2543,
-          0.0101
-        ],
-        [
-          0.304,
-          0.2359,
-          -0.0139
-        ],
-        [
-          0.305,
-          0.2064,
-          -0.0539
-        ],
-        [
-          0.305,
-          0.2287,
-          -0.0944
-        ],
-        [
-          0.305,
-          0.2631,
-          -0.1262
-        ],
-        [
-          0.305,
-          0.3062,
-          -0.1458
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ],
-      [
-        [
-          0.5,
-          0.3513,
-          -0.0189
-        ],
-        [
-          0.42,
-          0.3513,
-          -0.0189
-        ],
-        [
-          0.345,
-          0.3501,
-          -0.017
-        ],
-        [
-          0.308,
-          0.31,
-          -0.0005
-        ],
-        [
-          0.304,
-          0.293,
-          -0.0129
-        ],
-        [
-          0.304,
-          0.2814,
-          -0.0334
-        ],
-        [
-          0.304,
-          0.278,
-          -0.0599
-        ],
-        [
-          0.304,
-          0.2849,
-          -0.0894
-        ],
-        [
-          0.305,
-          0.2955,
-          -0.1424
-        ],
-        [
-          0.305,
-          0.34,
-          -0.151
-        ],
-        [
-          0.305,
-          0.4,
-          -0.151
-        ],
-        [
-          0.305,
-          0.48,
-          -0.151
-        ],
-        [
-          0.305,
-          0.58,
-          -0.151
-        ],
-        [
-          0.305,
-          0.64,
-          -0.151
-        ]
-      ]
-    ],
-    "color": "#3fb4ff",
-    "size": 0.0042,
-    "speed": 0.22,
-    "count": 30
+  {
+   "node": "Wear_Ring",
+   "name": "Wear ring",
+   "category": "Wet end",
+   "explode": [
+    0.36,
+    0.22,
+    0
+   ],
+   "description": "Bronze ring in the casing eye. It keeps a tight gap at the impeller and is cheap to swap when it wears, instead of replacing the casing.",
+   "partNo": "CP80-502"
   },
-  "enquiry": {
-    "email": "spares@braxen.example",
-    "subject": "BRAXEN CP-80 spare parts"
+  {
+   "node": "Impeller",
+   "name": "Impeller",
+   "category": "Wet end",
+   "explode": [
+    0.26,
+    0,
+    0
+   ],
+   "description": "Closed bronze impeller with 6 backward-curved vanes. Spinning at 2,900 rpm, it flings water outward into the volute.",
+   "partNo": "CP80-230"
+  },
+  {
+   "node": "Mechanical_Seal",
+   "name": "Mechanical seal",
+   "category": "Wet end",
+   "explode": [
+    0.17,
+    0.17,
+    0
+   ],
+   "description": "Carbon face running on a ceramic seat, pressed together by a spring. Stops water leaking out along the shaft.",
+   "partNo": "CP80-433"
+  },
+  {
+   "node": "Seal_Cover",
+   "name": "Back plate / seal cover",
+   "category": "Wet end",
+   "explode": [
+    0.1,
+    0,
+    0
+   ],
+   "description": "Closes the back of the casing and holds the mechanical seal. Back-pull-out design: the whole rotating unit comes out without touching the pipes.",
+   "partNo": "CP80-161",
+   "shell": true
+  },
+  {
+   "node": "Shaft",
+   "name": "Pump shaft",
+   "category": "Power end",
+   "explode": [
+    0,
+    0.27,
+    0
+   ],
+   "description": "Stepped stainless shaft with keyways for the impeller and coupling.",
+   "partNo": "CP80-210"
+  },
+  {
+   "node": "Bearings",
+   "name": "Ball bearings",
+   "category": "Power end",
+   "explode": [
+    0,
+    0.4,
+    0
+   ],
+   "description": "Two deep-groove ball bearings carry the shaft. They run in an oil bath inside the frame.",
+   "partNo": "CP80-321",
+   "qty": 2
+  },
+  {
+   "node": "Bearing_Frame",
+   "name": "Bearing frame",
+   "category": "Power end",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "description": "Oil-filled housing with cooling fins and a sight glass to check the oil level.",
+   "partNo": "CP80-330",
+   "shell": true
+  },
+  {
+   "node": "Nameplate",
+   "name": "Nameplate",
+   "category": "Power end",
+   "explode": [
+    0,
+    0,
+    0.12
+   ],
+   "description": "Rated flow, head, speed, power and serial number.",
+   "partNo": "CP80-970"
+  },
+  {
+   "node": "Coupling",
+   "name": "Jaw coupling",
+   "category": "Drive",
+   "explode": [
+    -0.16,
+    0.2,
+    0
+   ],
+   "description": "Two steel hubs and an orange elastomer spider. It transmits the motor torque and absorbs small misalignment.",
+   "partNo": "CP80-840"
+  },
+  {
+   "node": "Motor",
+   "name": "Electric motor",
+   "category": "Drive",
+   "explode": [
+    -0.34,
+    0,
+    0
+   ],
+   "description": "11 kW, 2-pole, totally enclosed fan-cooled (TEFC) motor housing with cooling fins and terminal box.",
+   "partNo": "CP80-800",
+   "shell": true
+  },
+  {
+   "node": "Motor_Core",
+   "name": "Stator & rotor",
+   "category": "Drive",
+   "explode": [
+    -0.34,
+    0.46,
+    0
+   ],
+   "partNo": "CP80-803",
+   "description": "Copper-wound stator and the rotor on its shaft: the part of the motor that actually makes the turning force."
+  },
+  {
+   "node": "Motor_Fan",
+   "name": "Cooling fan",
+   "category": "Drive",
+   "explode": [
+    -0.55,
+    0,
+    0
+   ],
+   "description": "Fan on the back of the motor shaft blows air along the cooling fins.",
+   "partNo": "CP80-806"
+  },
+  {
+   "node": "Fan_Cowl",
+   "name": "Fan cowl",
+   "category": "Drive",
+   "explode": [
+    -0.72,
+    0,
+    0
+   ],
+   "description": "Guard that directs the cooling air and keeps fingers out of the fan.",
+   "partNo": "CP80-807",
+   "shell": true
+  },
+  {
+   "node": "Baseplate",
+   "name": "Baseplate",
+   "category": "Base",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "description": "Welded steel channel frame. Pump and motor are aligned on machined pads and bolted down.",
+   "partNo": "CP80-890"
   }
+ ],
+ "spin": [
+  {
+   "node": "Impeller",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  },
+  {
+   "node": "Shaft",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  },
+  {
+   "node": "Coupling",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  },
+  {
+   "node": "Motor_Fan",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  }
+ ],
+ "paint": [
+  {
+   "label": "Pump",
+   "materials": [
+    "CasingPaint"
+   ]
+  },
+  {
+   "label": "Motor",
+   "materials": [
+    "MotorPaint"
+   ]
+  },
+  {
+   "label": "Guard",
+   "materials": [
+    "GuardYellow"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "label": "Stainless 316",
+   "materials": {
+    "CasingPaint": {
+     "color": "#c9cdd1",
+     "roughness": 0.3,
+     "metalness": 1
+    },
+    "Impeller": {
+     "color": "#d2d5d8",
+     "roughness": 0.25,
+     "metalness": 1
+    },
+    "MotorPaint": {
+     "color": "#e9ebed",
+     "roughness": 0.4,
+     "metalness": 0.3
+    }
+   }
+  }
+ ],
+ "baseEditionName": "Industrial Blue",
+ "guide": [
+  {
+   "title": "Meet the CP-80",
+   "text": "An end-suction centrifugal pump: motor on the left, pump on the right, all on one baseplate. Press Next to strip it down the way a service technician would.",
+   "parts": [],
+   "view": "iso"
+  },
+  {
+   "title": "1. Remove the coupling guard",
+   "text": "Lock out the motor, then unbolt the guard. Never run the pump without it.",
+   "parts": [
+    "Coupling_Guard"
+   ],
+   "focus": "Coupling_Guard",
+   "view": "iso"
+  },
+  {
+   "title": "2. Open the casing",
+   "text": "Back-pull-out design: the casing stays on the pipes in real life. Here it slides off to show the inside.",
+   "parts": [
+    "Volute_Casing",
+    "Casing_Gasket"
+   ],
+   "focus": "Volute_Casing",
+   "view": "iso"
+  },
+  {
+   "title": "3. Impeller and wear ring",
+   "text": "The impeller spins the water outward. The wear ring is the cheap part you replace when output drops.",
+   "parts": [
+    "Impeller",
+    "Wear_Ring"
+   ],
+   "focus": "Impeller",
+   "view": "iso"
+  },
+  {
+   "title": "4. Seal and back plate",
+   "text": "The mechanical seal stops leaks along the shaft. It is the most common spare part on any pump.",
+   "parts": [
+    "Mechanical_Seal",
+    "Seal_Cover"
+   ],
+   "focus": "Mechanical_Seal",
+   "view": "iso"
+  },
+  {
+   "title": "5. Shaft and bearings",
+   "text": "Unplug the coupling and lift out the shaft. Two oil-bathed ball bearings carry the load.",
+   "parts": [
+    "Coupling",
+    "Shaft",
+    "Bearings"
+   ],
+   "focus": "Bearings",
+   "view": "iso"
+  },
+  {
+   "title": "6. Motor",
+   "text": "The 11 kW motor slides back and the stator and rotor lift out; the fan and cowl come off the rear. Every part shows its part number for reordering.",
+   "parts": [
+    "Motor",
+    "Motor_Fan",
+    "Fan_Cowl",
+    "Nameplate",
+    "Motor_Core"
+   ],
+   "focus": "Motor",
+   "view": "iso"
+  }
+ ],
+ "specs": [
+  [
+   "Flow",
+   "80 m³/h"
+  ],
+  [
+   "Head",
+   "32 m"
+  ],
+  [
+   "Speed",
+   "2,900 rpm"
+  ],
+  [
+   "Motor",
+   "11 kW, 400 V, IE3"
+  ],
+  [
+   "Suction / discharge",
+   "DN80 / DN65"
+  ],
+  [
+   "Max temperature",
+   "120 °C"
+  ],
+  [
+   "Weight",
+   "215 kg"
+  ]
+ ],
+ "compare": {
+  "person": true
+ },
+ "sources": [],
+ "note": "Original concept product made for this demo. BRAXEN is not a real brand; specifications are illustrative.",
+ "cutaway": {
+  "axis": "z",
+  "pos": 0.5
+ },
+ "flow": {
+  "paths": [
+   [
+    [
+     0.5,
+     0.362,
+     0.0
+    ],
+    [
+     0.42,
+     0.362,
+     0.0
+    ],
+    [
+     0.345,
+     0.3598,
+     0.0
+    ],
+    [
+     0.308,
+     0.3491,
+     -0.0286
+    ],
+    [
+     0.304,
+     0.3658,
+     -0.0414
+    ],
+    [
+     0.304,
+     0.3887,
+     -0.0467
+    ],
+    [
+     0.304,
+     0.4151,
+     -0.0424
+    ],
+    [
+     0.304,
+     0.4414,
+     -0.0274
+    ],
+    [
+     0.305,
+     0.4633,
+     -0.0017
+    ],
+    [
+     0.305,
+     0.4594,
+     0.0377
+    ],
+    [
+     0.305,
+     0.443,
+     0.0745
+    ],
+    [
+     0.305,
+     0.4154,
+     0.1046
+    ],
+    [
+     0.305,
+     0.3792,
+     0.1248
+    ],
+    [
+     0.305,
+     0.338,
+     0.1327
+    ],
+    [
+     0.305,
+     0.2957,
+     0.1271
+    ],
+    [
+     0.305,
+     0.2569,
+     0.1082
+    ],
+    [
+     0.305,
+     0.2255,
+     0.0776
+    ],
+    [
+     0.305,
+     0.2051,
+     0.0381
+    ],
+    [
+     0.305,
+     0.1981,
+     -0.0063
+    ],
+    [
+     0.305,
+     0.2055,
+     -0.0513
+    ],
+    [
+     0.305,
+     0.227,
+     -0.0922
+    ],
+    [
+     0.305,
+     0.2608,
+     -0.1246
+    ],
+    [
+     0.305,
+     0.3035,
+     -0.145
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ],
+   [
+    [
+     0.5,
+     0.3509,
+     0.0191
+    ],
+    [
+     0.42,
+     0.3509,
+     0.0191
+    ],
+    [
+     0.345,
+     0.3499,
+     0.0172
+    ],
+    [
+     0.308,
+     0.3679,
+     -0.0111
+    ],
+    [
+     0.304,
+     0.3883,
+     -0.0063
+    ],
+    [
+     0.304,
+     0.407,
+     0.0081
+    ],
+    [
+     0.304,
+     0.4204,
+     0.0313
+    ],
+    [
+     0.304,
+     0.4254,
+     0.0611
+    ],
+    [
+     0.305,
+     0.4228,
+     0.0983
+    ],
+    [
+     0.305,
+     0.3884,
+     0.1211
+    ],
+    [
+     0.305,
+     0.3479,
+     0.132
+    ],
+    [
+     0.305,
+     0.3055,
+     0.1296
+    ],
+    [
+     0.305,
+     0.2655,
+     0.1138
+    ],
+    [
+     0.305,
+     0.232,
+     0.0857
+    ],
+    [
+     0.305,
+     0.2088,
+     0.048
+    ],
+    [
+     0.305,
+     0.1985,
+     0.0044
+    ],
+    [
+     0.305,
+     0.2025,
+     -0.0409
+    ],
+    [
+     0.305,
+     0.2208,
+     -0.0832
+    ],
+    [
+     0.305,
+     0.2519,
+     -0.118
+    ],
+    [
+     0.305,
+     0.2929,
+     -0.1415
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ],
+   [
+    [
+     0.5,
+     0.3289,
+     0.019
+    ],
+    [
+     0.42,
+     0.3289,
+     0.019
+    ],
+    [
+     0.345,
+     0.33,
+     0.0171
+    ],
+    [
+     0.308,
+     0.3662,
+     0.0145
+    ],
+    [
+     0.304,
+     0.3755,
+     0.0334
+    ],
+    [
+     0.304,
+     0.3762,
+     0.057
+    ],
+    [
+     0.304,
+     0.3667,
+     0.082
+    ],
+    [
+     0.304,
+     0.3469,
+     0.1048
+    ],
+    [
+     0.305,
+     0.3155,
+     0.1314
+    ],
+    [
+     0.305,
+     0.2745,
+     0.1187
+    ],
+    [
+     0.305,
+     0.2391,
+     0.0933
+    ],
+    [
+     0.305,
+     0.2132,
+     0.0576
+    ],
+    [
+     0.305,
+     0.1996,
+     0.015
+    ],
+    [
+     0.305,
+     0.2002,
+     -0.0304
+    ],
+    [
+     0.305,
+     0.2152,
+     -0.0737
+    ],
+    [
+     0.305,
+     0.2435,
+     -0.1107
+    ],
+    [
+     0.305,
+     0.2825,
+     -0.1371
+    ],
+    [
+     0.305,
+     0.3284,
+     -0.1501
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ],
+   [
+    [
+     0.5,
+     0.318,
+     -0.0002
+    ],
+    [
+     0.42,
+     0.318,
+     -0.0002
+    ],
+    [
+     0.345,
+     0.3202,
+     -0.0002
+    ],
+    [
+     0.308,
+     0.3454,
+     0.0295
+    ],
+    [
+     0.304,
+     0.3366,
+     0.0486
+    ],
+    [
+     0.304,
+     0.3188,
+     0.0641
+    ],
+    [
+     0.304,
+     0.2935,
+     0.0726
+    ],
+    [
+     0.304,
+     0.2633,
+     0.0717
+    ],
+    [
+     0.305,
+     0.2182,
+     0.0668
+    ],
+    [
+     0.305,
+     0.2016,
+     0.0254
+    ],
+    [
+     0.305,
+     0.1988,
+     -0.0197
+    ],
+    [
+     0.305,
+     0.2104,
+     -0.064
+    ],
+    [
+     0.305,
+     0.2358,
+     -0.1028
+    ],
+    [
+     0.305,
+     0.2726,
+     -0.132
+    ],
+    [
+     0.305,
+     0.3172,
+     -0.1484
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ],
+   [
+    [
+     0.5,
+     0.3292,
+     -0.0192
+    ],
+    [
+     0.42,
+     0.3292,
+     -0.0192
+    ],
+    [
+     0.345,
+     0.3303,
+     -0.0173
+    ],
+    [
+     0.308,
+     0.3206,
+     0.0229
+    ],
+    [
+     0.304,
+     0.3002,
+     0.0282
+    ],
+    [
+     0.304,
+     0.277,
+     0.0242
+    ],
+    [
+     0.304,
+     0.2543,
+     0.0101
+    ],
+    [
+     0.304,
+     0.2359,
+     -0.0139
+    ],
+    [
+     0.305,
+     0.2064,
+     -0.0539
+    ],
+    [
+     0.305,
+     0.2287,
+     -0.0944
+    ],
+    [
+     0.305,
+     0.2631,
+     -0.1262
+    ],
+    [
+     0.305,
+     0.3062,
+     -0.1458
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ],
+   [
+    [
+     0.5,
+     0.3513,
+     -0.0189
+    ],
+    [
+     0.42,
+     0.3513,
+     -0.0189
+    ],
+    [
+     0.345,
+     0.3501,
+     -0.017
+    ],
+    [
+     0.308,
+     0.31,
+     -0.0005
+    ],
+    [
+     0.304,
+     0.293,
+     -0.0129
+    ],
+    [
+     0.304,
+     0.2814,
+     -0.0334
+    ],
+    [
+     0.304,
+     0.278,
+     -0.0599
+    ],
+    [
+     0.304,
+     0.2849,
+     -0.0894
+    ],
+    [
+     0.305,
+     0.2955,
+     -0.1424
+    ],
+    [
+     0.305,
+     0.34,
+     -0.151
+    ],
+    [
+     0.305,
+     0.4,
+     -0.151
+    ],
+    [
+     0.305,
+     0.48,
+     -0.151
+    ],
+    [
+     0.305,
+     0.58,
+     -0.151
+    ],
+    [
+     0.305,
+     0.64,
+     -0.151
+    ]
+   ]
+  ],
+  "color": "#3fb4ff",
+  "size": 0.0042,
+  "speed": 0.22,
+  "count": 30
+ },
+ "enquiry": {
+  "email": "spares@braxen.example",
+  "subject": "BRAXEN CP-80 spare parts"
+ },
+ "features": {
+  "scenes": [
+   "showroom",
+   "blueprint"
+  ]
+ }
 }
