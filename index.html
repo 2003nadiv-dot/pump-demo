@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>3D Product Viewer</title>
+<!-- offline app: Add to Home Screen opens it with no internet (sw.js + manifest; made by tools-offline.py) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
   :root{ --panel:rgba(13,19,28,.82); --line:rgba(160,185,215,.18); --txt:#e8eef6; --mut:#8fa1b6; --acc:#ffb020; --accInk:#1b1200; --dockH:150px; }
   *{box-sizing:border-box}
@@ -171,9 +176,15 @@
   <div class="row scroll hide" id="paintRow"></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<!-- 3D engine (three.js r128, MIT) ships inside the viewer folder: no outside website needed, works offline -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/js/loaders/GLTFLoader.js"></script>
+<script src="vendor/js/environments/RoomEnvironment.js"></script>
 <script src="viewer.js"></script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.MODEL_B64) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>

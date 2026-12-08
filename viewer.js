@@ -1007,7 +1007,7 @@ function start(cfg) {
     }
     window.__checkGlow = checkGlow;
     function exBase() {
-      var sc0 = document.querySelector('script[src*="examples/js/loaders/GLTFLoader"]');
+      var sc0 = document.querySelector('script[src*="js/loaders/GLTFLoader"]');
       return sc0 ? sc0.getAttribute('src').replace(/loaders\/GLTFLoader\.js.*$/, '') : 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
     }
     function loadSeq(urls, done) {
