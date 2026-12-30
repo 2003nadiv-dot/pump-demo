@@ -7,7 +7,7 @@
  "accent": "#f2b705",
  "scene": "showroom",
  "autoSpin": false,
- "explodeScale": 0.85,
+ "explodeScale": 1,
  "camera": {
   "theta": 0.75,
   "phi": 1.05
@@ -18,23 +18,29 @@
    "name": "Coupling guard",
    "category": "Safety",
    "explode": [
-    0,
-    0.14,
-    0.4
+    0.12,
+    -0.1,
+    0.42
    ],
    "description": "Bolted steel guard over the spinning coupling. Required by machinery safety rules; it comes off first for service.",
    "partNo": "CP80-910",
    "shell": true,
    "words": "cover shield protection safety",
-   "sectionMetal": true
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Nothing. Lock out the motor, then start here"
+    ]
+   ]
   },
   {
    "node": "Volute_Casing",
    "name": "Volute casing",
    "category": "Wet end",
    "explode": [
-    0.5,
-    0,
+    0.655,
+    0.095,
     0
    ],
    "description": "Cast-iron spiral casing. It catches the water thrown off the impeller and turns its speed into pressure. Suction in the front, discharge on top.",
@@ -42,6 +48,10 @@
    "partNo": "CP80-100",
    "words": "pump housing body casing scroll spiral",
    "details": [
+    [
+     "Comes off first",
+     "Casing bolts. The pipes stay on"
+    ],
     [
      "Suction / discharge",
      "DN80 / DN65"
@@ -54,14 +64,18 @@
    "name": "Casing gasket",
    "category": "Wet end",
    "explode": [
-    0.36,
-    0.05,
+    0.471,
+    0.095,
     0
    ],
    "description": "Fibre gasket that seals the casing to the back plate. Replace it every time the casing is opened.",
    "partNo": "CP80-400",
    "words": "seal joint flat packing o-ring",
    "details": [
+    [
+     "Comes off first",
+     "Volute casing"
+    ],
     [
      "Size",
      "300 x 256 x 2 mm"
@@ -73,8 +87,8 @@
    "name": "Wear ring",
    "category": "Wet end",
    "explode": [
-    0.36,
-    0.22,
+    0.485,
+    0.095,
     0
    ],
    "description": "Bronze ring in the casing eye. It keeps a tight gap at the impeller and is cheap to swap when it wears, instead of replacing the casing.",
@@ -83,9 +97,33 @@
    "noCut": "z",
    "details": [
     [
+     "Comes off first",
+     "Volute casing"
+    ],
+    [
      "Inside diameter",
      "115 mm"
     ]
+   ]
+  },
+  {
+   "node": "Impeller_Nut",
+   "name": "Impeller nut",
+   "category": "Wet end",
+   "partNo": "CP80-922",
+   "description": "Locks the impeller on the end of the shaft, with a washer behind it. Hold the shaft still when you undo it.",
+   "words": "bolt lock cap washer",
+   "noCut": "z",
+   "details": [
+    [
+     "Comes off first",
+     "Volute casing"
+    ]
+   ],
+   "explode": [
+    0.3515,
+    0.095,
+    0
    ]
   },
   {
@@ -93,8 +131,8 @@
    "name": "Impeller",
    "category": "Wet end",
    "explode": [
-    0.26,
-    0,
+    0.2511,
+    0.095,
     0
    ],
    "description": "Closed bronze impeller with 6 backward-curved vanes. Spinning at 2,900 rpm, it flings water outward into the volute.",
@@ -102,6 +140,10 @@
    "words": "wheel rotor vane propeller",
    "noCut": "z",
    "details": [
+    [
+     "Comes off first",
+     "Volute casing, impeller nut"
+    ],
     [
      "Diameter",
      "196 mm"
@@ -117,15 +159,19 @@
    "name": "Mechanical seal",
    "category": "Wet end",
    "explode": [
-    0.17,
-    0.17,
+    0.1813,
+    0.095,
     0
    ],
-   "description": "Carbon face running on a ceramic seat, pressed together by a spring. Stops water leaking out along the shaft.",
+   "description": "Carbon face running on a ceramic seat, pressed together by a spring. It sits in the seal chamber of the back plate and stops water leaking out along the shaft.",
    "partNo": "CP80-433",
    "words": "shaft seal face seal leak",
    "noCut": "z",
    "details": [
+    [
+     "Comes off first",
+     "Volute casing, impeller nut, impeller"
+    ],
     [
      "Shaft size",
      "42 mm"
@@ -141,70 +187,165 @@
    "name": "Back plate / seal cover",
    "category": "Wet end",
    "explode": [
-    0.1,
-    0,
+    0.0405,
+    0.095,
     0
    ],
-   "description": "Closes the back of the casing and holds the mechanical seal. Back-pull-out design: the whole rotating unit comes out without touching the pipes.",
+   "description": "Closes the back of the casing and forms the chamber for the mechanical seal. Back-pull-out design: the whole rotating unit comes out without touching the pipes.",
    "partNo": "CP80-161",
    "shell": true,
    "words": "backplate casing cover stuffing box",
-   "sectionMetal": true
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Volute casing, impeller, mechanical seal"
+    ]
+   ]
+  },
+  {
+   "node": "Bearing_Cover",
+   "name": "Bearing cover",
+   "category": "Power end",
+   "partNo": "CP80-360",
+   "description": "Holds the impeller-side bearing in place and keeps the oil in the housing.",
+   "words": "end cap retainer",
+   "shell": true,
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Volute casing, impeller, seal, back plate"
+    ]
+   ],
+   "explode": [
+    -0.002,
+    0.095,
+    0
+   ]
+  },
+  {
+   "node": "Bearing_Front",
+   "name": "Ball bearing, impeller side",
+   "category": "Power end",
+   "partNo": "CP80-321",
+   "description": "The bigger of the two bearings: it carries the weight and the push of the impeller. It runs in the oil bath.",
+   "words": "roller ball race front",
+   "noCut": "z",
+   "details": [
+    [
+     "Comes off first",
+     "Wet end, bearing cover, shaft"
+    ],
+    [
+     "Size",
+     "56 x 140 x 26 mm"
+    ]
+   ],
+   "hideSize": true,
+   "explode": [
+    -0.0565,
+    0.095,
+    0
+   ]
   },
   {
    "node": "Shaft",
    "name": "Pump shaft",
    "category": "Power end",
    "explode": [
-    0,
-    0.27,
+    -0.284,
+    0.095,
     0
    ],
    "description": "Stepped stainless shaft with keyways for the impeller and coupling.",
    "partNo": "CP80-210",
    "words": "spindle axle",
-   "noCut": "z"
+   "noCut": "z",
+   "details": [
+    [
+     "Comes off first",
+     "Wet end, bearing cover, coupling"
+    ]
+   ]
   },
   {
-   "node": "Bearings",
-   "name": "Ball bearings",
+   "node": "Bearing_Rear",
+   "name": "Ball bearing, coupling side",
    "category": "Power end",
-   "explode": [
-    0,
-    0.4,
-    0
-   ],
-   "description": "Two deep-groove ball bearings carry the shaft. They run in an oil bath inside the frame.",
-   "partNo": "CP80-321",
-   "qty": 2,
-   "words": "roller ball race",
+   "partNo": "CP80-322",
+   "description": "Steadies the shaft next to the coupling. It runs in the same oil bath.",
+   "words": "roller ball race rear",
    "noCut": "z",
-   "sold": "each",
-   "orderQty": 2,
-   "hideSize": true
+   "details": [
+    [
+     "Comes off first",
+     "Wet end, bearing cover, shaft"
+    ],
+    [
+     "Size",
+     "48 x 120 x 22 mm"
+    ]
+   ],
+   "hideSize": true,
+   "explode": [
+    -0.44,
+    0.095,
+    0
+   ]
   },
   {
    "node": "Bearing_Frame",
    "name": "Bearing frame",
    "category": "Power end",
    "explode": [
-    0,
-    0,
+    -0.776,
+    0.095,
     0
    ],
-   "description": "Oil-filled housing with cooling fins and a sight glass to check the oil level.",
+   "description": "Housing that holds the two bearings in an oil bath, with a sight glass to check the level. The openings at the front let you reach the seal and see a leak early.",
    "partNo": "CP80-330",
    "shell": true,
    "words": "bearing housing bracket pedestal oil",
-   "sectionMetal": true
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Coupling, wet end, shaft with bearings"
+    ]
+   ]
+  },
+  {
+   "node": "Bearing_Oil",
+   "name": "Bearing oil",
+   "category": "Power end",
+   "partNo": "CP80-950",
+   "description": "Oil bath at the bottom of the bearing frame. The level should stand in the middle of the sight glass.",
+   "words": "lubricant lubrication grease fill",
+   "details": [
+    [
+     "Comes off first",
+     "Nothing. Drain and refill it with the pump stopped"
+    ],
+    [
+     "Grade",
+     "ISO VG 46"
+    ]
+   ],
+   "hideSize": true,
+   "explode": [
+    -0.776,
+    0.095,
+    0
+   ]
   },
   {
    "node": "Nameplate",
    "name": "Nameplate",
    "category": "Power end",
    "explode": [
-    0,
-    0,
+    -0.776,
+    0.095,
     0.12
    ],
    "description": "Rated flow, head, speed, power and serial number.",
@@ -217,70 +358,169 @@
    "name": "Jaw coupling",
    "category": "Drive",
    "explode": [
-    -0.16,
-    0.2,
+    -0.808,
+    0.095,
     0
    ],
    "description": "Two steel hubs and an orange elastomer spider. It transmits the motor torque and absorbs small misalignment.",
    "partNo": "CP80-840",
    "words": "spider insert elastomer hub flexible",
-   "noCut": "z"
+   "noCut": "z",
+   "details": [
+    [
+     "Comes off first",
+     "Coupling guard"
+    ]
+   ]
   },
   {
    "node": "Motor",
-   "name": "Electric motor",
+   "name": "Motor frame",
    "category": "Drive",
    "explode": [
-    -0.34,
-    0,
+    -0.116,
+    0.54,
     0
    ],
-   "description": "11 kW, 2-pole, totally enclosed fan-cooled (TEFC) motor housing with cooling fins and terminal box.",
+   "description": "11 kW, 2-pole, totally enclosed fan-cooled (TEFC) motor: housing with cooling fins, feet and terminal box.",
    "partNo": "CP80-800",
    "shell": true,
    "words": "electric drive housing",
-   "sectionMetal": true
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Coupling guard, coupling"
+    ]
+   ]
   },
   {
-   "node": "Motor_Core",
-   "name": "Stator & rotor",
+   "node": "Motor_End_Shield",
+   "name": "Motor end shield",
    "category": "Drive",
-   "explode": [
-    -0.34,
-    0.46,
-    0
+   "partNo": "CP80-802",
+   "description": "Closes the coupling end of the motor and carries the front motor bearing.",
+   "words": "end bell cover flange",
+   "shell": true,
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Coupling, motor off the baseplate"
+    ]
    ],
+   "explode": [
+    0.945,
+    0.54,
+    0
+   ]
+  },
+  {
+   "node": "Motor_Rotor",
+   "name": "Rotor and shaft",
+   "category": "Drive",
+   "partNo": "CP80-804",
+   "description": "The turning part of the motor. It slides out along the shaft, through the coupling end.",
+   "words": "armature core spindle",
+   "noCut": "z",
+   "details": [
+    [
+     "Comes off first",
+     "Fan cowl, cooling fan, motor end shield"
+    ]
+   ],
+   "explode": [
+    0.778,
+    0.54,
+    0
+   ]
+  },
+  {
+   "node": "Motor_Bearings",
+   "name": "Motor bearings",
+   "category": "Drive",
+   "partNo": "CP80-805",
+   "description": "Two ball bearings, one at each end of the rotor. Greased for life.",
+   "words": "roller ball race",
+   "noCut": "z",
+   "qty": 2,
+   "sold": "each",
+   "orderQty": 2,
+   "details": [
+    [
+     "Comes off first",
+     "Fan cowl, cooling fan, end shield, rotor"
+    ],
+    [
+     "Size",
+     "38 x 68 x 15 mm"
+    ]
+   ],
+   "hideSize": true,
+   "explode": [
+    0.778,
+    0.54,
+    0
+   ]
+  },
+  {
+   "node": "Motor_Stator",
+   "name": "Stator and windings",
+   "category": "Drive",
    "partNo": "CP80-803",
-   "description": "Copper-wound stator and the rotor on its shaft: the part of the motor that actually makes the turning force.",
-   "words": "windings armature coil"
+   "description": "Copper windings in a steel core, pressed into the motor frame. They make the field that turns the rotor.",
+   "words": "windings coil copper core",
+   "details": [
+    [
+     "Comes off first",
+     "End shield, rotor"
+    ]
+   ],
+   "explode": [
+    0.298,
+    0.54,
+    0
+   ]
   },
   {
    "node": "Motor_Fan",
    "name": "Cooling fan",
    "category": "Drive",
    "explode": [
-    -0.55,
-    0,
+    -0.161,
+    0.54,
     0
    ],
    "description": "Fan on the back of the motor shaft blows air along the cooling fins.",
    "partNo": "CP80-806",
-   "words": "blower impeller cooling"
+   "words": "blower impeller cooling",
+   "details": [
+    [
+     "Comes off first",
+     "Fan cowl"
+    ]
+   ]
   },
   {
    "node": "Fan_Cowl",
    "name": "Fan cowl",
    "category": "Drive",
    "explode": [
-    -0.72,
-    0,
+    -0.271,
+    0.54,
     0
    ],
    "description": "Guard that directs the cooling air and keeps fingers out of the fan.",
    "partNo": "CP80-807",
    "shell": true,
    "words": "fan cover guard hood",
-   "sectionMetal": true
+   "sectionMetal": true,
+   "details": [
+    [
+     "Comes off first",
+     "Nothing. Four screws at the back of the motor"
+    ]
+   ]
   },
   {
    "node": "Baseplate",
@@ -293,7 +533,13 @@
    ],
    "description": "Welded steel channel frame. Pump and motor are aligned on machined pads and bolted down.",
    "partNo": "CP80-890",
-   "words": "frame skid base foundation"
+   "words": "frame skid base foundation",
+   "details": [
+    [
+     "Comes off first",
+     "Pump and motor"
+    ]
+   ]
   }
  ],
  "spin": [
@@ -307,6 +553,15 @@
    "speed": 0.6
   },
   {
+   "node": "Impeller_Nut",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  },
+  {
    "node": "Shaft",
    "axis": [
     1,
@@ -317,6 +572,15 @@
   },
   {
    "node": "Coupling",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "speed": 0.6
+  },
+  {
+   "node": "Motor_Rotor",
    "axis": [
     1,
     0,
@@ -397,22 +661,23 @@
    "text": "Back-pull-out design: the casing stays on the pipes in real life. Here it slides off to show the inside.",
    "parts": [
     "Volute_Casing",
-    "Casing_Gasket"
+    "Casing_Gasket",
+    "Wear_Ring"
    ],
    "focus": "Volute_Casing"
   },
   {
-   "title": "3. Impeller and wear ring",
-   "text": "The impeller spins the water outward. The wear ring is the cheap part you replace when output drops.",
+   "title": "3. Impeller",
+   "text": "Undo the nut on the end of the shaft, then slide the impeller off. The wear ring in the casing is the cheap part you replace when output drops.",
    "parts": [
-    "Impeller",
-    "Wear_Ring"
+    "Impeller_Nut",
+    "Impeller"
    ],
    "focus": "Impeller"
   },
   {
    "title": "4. Seal and back plate",
-   "text": "The mechanical seal stops leaks along the shaft. It is the most common spare part on any pump.",
+   "text": "The mechanical seal stops leaks along the shaft. It is the most common spare part on any pump. It slides off the shaft, then the back plate with its seal chamber comes away.",
    "parts": [
     "Mechanical_Seal",
     "Seal_Cover"
@@ -420,36 +685,43 @@
    "focus": "Mechanical_Seal"
   },
   {
-   "title": "5. Shaft and bearings",
-   "text": "Unplug the coupling and lift out the shaft. Two oil-bathed ball bearings carry the load.",
+   "title": "5. Motor",
+   "text": "The coupling comes apart and the motor lifts away. The rotor slides out along the shaft on its two bearings; the stator stays in the frame, shown apart here.",
    "parts": [
     "Coupling",
-    "Shaft",
-    "Bearings"
+    "Motor",
+    "Motor_Stator",
+    "Motor_Rotor",
+    "Motor_Bearings",
+    "Motor_End_Shield",
+    "Motor_Fan",
+    "Fan_Cowl"
    ],
-   "focus": "Bearings"
+   "focus": "Motor_Rotor"
   },
   {
-   "title": "6. Motor",
-   "text": "The 11 kW motor slides back and the stator and rotor lift out; the fan and cowl come off the rear. Every part shows its part number for reordering.",
+   "title": "6. Shaft and bearings",
+   "text": "Take off the bearing cover and draw the shaft out of the frame with its two bearings. Every part shows its part number for reordering.",
    "parts": [
-    "Motor",
-    "Motor_Fan",
-    "Fan_Cowl",
-    "Nameplate",
-    "Motor_Core"
+    "Bearing_Cover",
+    "Bearing_Front",
+    "Shaft",
+    "Bearing_Rear",
+    "Bearing_Frame",
+    "Bearing_Oil",
+    "Nameplate"
    ],
-   "focus": "Motor"
+   "focus": "Shaft"
   }
  ],
  "specs": [
   [
    "Flow",
-   "80 m³/h"
+   "80 m³/h (352 US gpm)"
   ],
   [
    "Head",
-   "32 m"
+   "32 m (105 ft)"
   ],
   [
    "Speed",
@@ -457,19 +729,19 @@
   ],
   [
    "Motor",
-   "11 kW, 400 V, IE3"
+   "11 kW (15 hp), 400 V, IE3"
   ],
   [
    "Suction / discharge",
-   "DN80 / DN65"
+   "DN80 / DN65 (3 in / 2.5 in)"
   ],
   [
    "Max temperature",
-   "120 °C"
+   "120 °C (248 °F)"
   ],
   [
    "Weight",
-   "215 kg"
+   "215 kg (474 lb)"
   ]
  ],
  "compare": {
@@ -480,7 +752,7 @@
  "cutaway": {
   "axis": "z",
   "pos": 0.5,
-  "otherPos": 0.816
+  "otherPos": 0.823
  },
  "enquiry": {
   "email": "nadiv@flowstackautomations.com",
@@ -495,5 +767,6 @@
  },
  "water": {
   "speed": 170
- }
+ },
+ "explodeUnitsAreModel": true
 }
